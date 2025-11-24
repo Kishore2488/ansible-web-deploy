@@ -1,0 +1,7 @@
+- name: Deploy static website on Amazon Linux
+  hosts: webservers
+  become: true
+
+  roles:
+    - webserver
+

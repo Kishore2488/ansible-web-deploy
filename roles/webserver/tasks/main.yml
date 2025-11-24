@@ -1,0 +1,47 @@
+#---
+#- name: Ensure nginx is installed
+#  package:
+#    name: nginx
+#    state: present
+
+#- name: Start and enable nginx
+#  systemd:
+#    name: nginx
+#    state: started
+#    enabled: true
+
+#- name: Deploy index.html
+#  template:
+#    src: index.html.j2
+#    dest: /usr/share/nginx/html/index.html
+#    owner: nginx
+#   group: nginx
+#    mode: '0644'
+---
+- name: Clone repo into temporary folder
+  git:
+    repo: 'https://github.com/Kishore2488/portfolio-website.git'
+    dest: /tmp/website
+    version: main
+    force: yes
+
+- name: Sync files to nginx folder
+  synchronize:
+    src: /tmp/website/
+    dest: /usr/share/nginx/html/
+    delete: yes
+
+#- name: Install certbot and nginx plugin
+#  package:
+#    name:
+#      - certbot
+#      - python3-certbot-nginx
+#    state: present
+
+#- name: Obtain SSL certificate (example.com)
+#  command: >
+#    certbot --nginx -n --agree-tos --email venkatakishorevusa@gmail.com
+#    -d venkatakishorevusa@gmail.com
+#  args:
+#    creates: /etc/letsencrypt/live/venkatakishorevusa@gmail.com/fullchain.pem
+

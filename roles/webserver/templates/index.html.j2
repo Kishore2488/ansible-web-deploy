@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ site_name }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>Welcome to {{ site_name }}</h1>
+  <p>Deployed by Ansible on {{ ansible_date_time.date }} at {{ ansible_date_time.time }}</p>
+  <p>Platform: {{ ansible_system }} {{ ansible_distribution }} {{ ansible_distribution_version }}</p>
+</body>
+</html>
+
